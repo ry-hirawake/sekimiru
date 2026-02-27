@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "description": "ASTA Framework - AI-Driven Development with Spec × Test × Agile",
+
+  "commands": {
+    "/asta:init": {
+      "description": "プロジェクトを初期化します（Vision, TechStack, Constraintsを定義）",
+      "skill": ".claude/skills/init"
+    },
+    "/asta:steering": {
+      "description": "プロジェクト全体のパターン・原則を管理します（Steering管理）",
+      "skill": ".claude/skills/steering"
+    },
+    "/asta:story": {
+      "description": "新しいStoryを作成します（As-Given-When-Then形式）",
+      "skill": ".claude/skills/story"
+    },
+    "/asta:approve": {
+      "description": "Story の現在フェーズを承認し、次フェーズに進めます（承認ワークフロー）",
+      "skill": ".claude/skills/approve"
+    },
+    "/asta:figma": {
+      "description": "Figma用のUIデザインプロンプトを生成します",
+      "skill": ".claude/skills/figma"
+    },
+    "/asta:design": {
+      "description": "Storyの設計を行います（Gemini調査 + Codexレビュー）",
+      "skill": ".claude/skills/design"
+    },
+    "/asta:tasks": {
+      "description": "実装タスクに分解します（依存関係と順序を最適化）",
+      "skill": ".claude/skills/tasks"
+    },
+    "/asta:impl": {
+      "description": "TDDで実装します（Red-Green-Refactor）",
+      "skill": ".claude/skills/impl"
+    },
+    "/asta:validate-gap": {
+      "description": "既存コードとのギャップを分析します（Brownfield対応）",
+      "skill": ".claude/skills/validate-gap"
+    },
+    "/asta:validate-design": {
+      "description": "設計の品質を検証します（Early Feedback）",
+      "skill": ".claude/skills/validate-design"
+    },
+    "/asta:validate-impl": {
+      "description": "実装の品質を検証します（Code Review + Test）",
+      "skill": ".claude/skills/validate-impl"
+    },
+    "/asta:review": {
+      "description": "Story全体をレビューします（統合テスト + 受け入れ条件確認）",
+      "skill": ".claude/skills/review"
+    },
+    "/asta:decision": {
+      "description": "重要な判断をDecision Logに記録します",
+      "skill": ".claude/skills/decision"
+    },
+    "/asta:status": {
+      "description": "プロジェクトとStoryの状態を確認します",
+      "skill": ".claude/skills/status"
+    }
+  },
+
+  "permissions": {
+    "allow": [
+      "Read(*)",
+      "Edit(*)",
+      "Write(*)",
+      "MultiEdit(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "LS(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "Task(*)",
+      "Skill(*)",
+      "TodoRead(*)",
+      "TodoWrite(*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(diff:*)",
+      "Bash(echo:*)",
+      "Bash(pwd:*)",
+      "Bash(cd:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(chmod:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip:*)",
+      "Bash(pytest:*)",
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(yarn:*)",
+      "Bash(pnpm:*)",
+      "Bash(bun:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(jq:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+      "Bash(xargs:*)",
+      "Bash(tree:*)",
+      "Bash(which:*)",
+      "Bash(type:*)",
+      "Bash(env:*)",
+      "Bash(export:*)",
+      "Bash(source:*)",
+      "Bash(docker:*)",
+      "Bash(docker-compose:*)",
+      "Bash(gemini:*)",
+      "Bash(codex:*)",
+      "Bash(for:*)",
+      "Bash(do)",
+      "Bash(then)",
+      "Bash(else)",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(true)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./**/credentials*)",
+      "Read(./**/*secret*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gcloud/**)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf *)"
+    ]
+  },
+
+  "contextFiles": [
+    ".dgic/vision.md",
+    ".dgic/tech-stack.md",
+    ".dgic/constraints.md",
+    ".dgic/ui-guidelines.md",
+    ".dgic/steering/structure.md"
+  ],
+
+  "rules": [
+    ".claude/rules/asta-workflow.md",
+    ".claude/rules/orchestration.md",
+    ".claude/rules/principles.md"
+  ]
+}

@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Project Data (created when ASTA is used in a project)
+# Keep only README.md for documentation
+.dgic/stories/
+.dgic/designs/
+.dgic/tasks/
+.dgic/decisions/
+.dgic/reviews/
+.dgic/logs/
+.dgic/meta.json
+
+# Temporary files
+*.tmp
+*.temp
+*~
+.*.swp
+.*.swo

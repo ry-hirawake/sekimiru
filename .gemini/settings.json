@@ -1,0 +1,13 @@
+{
+  "description": "ASTA Framework - Gemini Research Engine",
+  "version": "1.0.0",
+  "capabilities": {
+    "research": true,
+    "multimodal": true,
+    "largeContext": true
+  },
+  "settings": {
+    "temperature": 0.7,
+    "maxTokens": 8192
+  }
+}
